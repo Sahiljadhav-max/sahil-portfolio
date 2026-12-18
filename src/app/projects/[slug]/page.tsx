@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { siteName, siteUrl } from "@/lib/site";
 
 import {
   caseStudies,
@@ -33,12 +34,35 @@ export async function generateMetadata({
   if (!project) {
     return {
       title: "Project Not Found",
+      robots: { index: false, follow: false },
     };
   }
 
+  const title = `${project.title} | Sahil Jadhav`;
+  const description = project.overview;
+  const projectUrl = siteUrl
+    ? `${siteUrl}/projects/${project.slug}`
+    : undefined;
+
   return {
-    title: `${project.title} | Sahil Jadhav`,
-    description: project.overview,
+    title,
+    description,
+    ...(projectUrl
+      ? { alternates: { canonical: projectUrl } }
+      : {}),
+    openGraph: {
+      title,
+      description,
+      siteName,
+      type: "website",
+      locale: "en_IN",
+      ...(projectUrl ? { url: projectUrl } : {}),
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+    },
   };
 }
 
