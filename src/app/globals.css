@@ -1,0 +1,270 @@
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme — Soft Violet */
+:root {
+  color-scheme: light;
+
+  --background: #f8f7fa;
+  --foreground: #202027;
+  --surface: #efedf4;
+  --surface-hover: #e8e4ef;
+  --muted: #62616d;
+  --border: #dcd8e5;
+
+  --accent: #7251b5;
+  --accent-hover: #60419f;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(114, 81, 181, 0.10);
+  --accent-glow: rgba(114, 81, 181, 0.15);
+}
+
+/* Dark theme — Midnight Violet */
+.dark {
+  color-scheme: dark;
+
+  --background: #0a0a0a;
+  --foreground: #ededeb;
+  --surface: #151515;
+  --surface-hover: #1d1d1d;
+  --muted: #a1a1aa;
+  --border: #2a2a30;
+
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-foreground: #0a0a0a;
+  --accent-soft: rgba(167, 139, 250, 0.10);
+  --accent-glow: rgba(167, 139, 250, 0.15);
+}
+
+/* Tailwind design tokens */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-glow: var(--accent-glow);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Global defaults */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Accessibility — reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive typography */
+@utility text-hero {
+  font-size: clamp(2.75rem, 8vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+
+@utility text-section-title {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+@utility text-project-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+@utility text-body {
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  line-height: 1.8;
+}
+
+@utility text-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Responsive section spacing */
+@utility section-spacing {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+@utility content-spacing {
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* Readable text width */
+@utility readable-width {
+  max-width: 65ch;
+}
+
+/* Balanced headings */
+@utility heading-balance {
+  text-wrap: balance;
+}
+
+/* Prevent horizontal overflow from long text */
+@utility safe-wrap {
+  overflow-wrap: anywhere;
+}
+
+/* Sticky navigation scroll offset */
+html {
+  scroll-padding-top: 6rem;
+}
+
+/* Cinematic background */
+
+.cinematic-background {
+  --glow-primary: rgba(114, 81, 181, 0.12);
+  --glow-secondary: rgba(167, 139, 250, 0.08);
+  --grid-color: rgba(114, 81, 181, 0.045);
+  isolation: isolate;
+}
+
+.dark .cinematic-background {
+  --glow-primary: rgba(124, 58, 237, 0.22);
+  --glow-secondary: rgba(167, 139, 250, 0.09);
+  --grid-color: rgba(167, 139, 250, 0.035);
+}
+
+.cinematic-glow-primary {
+  position: absolute;
+  inset: -5%;
+  background: radial-gradient(
+    ellipse at 78% 28%,
+    var(--glow-primary) 0%,
+    transparent 65%
+  );
+}
+
+.cinematic-glow-secondary {
+  position: absolute;
+  inset: -5%;
+  background: radial-gradient(
+    ellipse at 15% 70%,
+    var(--glow-secondary) 0%,
+    transparent 55%
+  );
+}
+
+.cinematic-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      var(--grid-color) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--grid-color) 1px,
+      transparent 1px
+    );
+  background-size: 72px 72px;
+  mask-image: radial-gradient(
+    ellipse at 75% 35%,
+    black 0%,
+    transparent 75%
+  );
+}
+
+.cinematic-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 45%,
+    var(--background) 100%
+  );
+}
+
+/* Subtle ambient movement */
+
+@keyframes cinematic-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-2%, 2%, 0);
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cinematic-glow-primary {
+    animation: cinematic-drift 20s ease-in-out 2 alternate;
+  }
+}
+
+/* Mobile refinement */
+
+@media (max-width: 767px) {
+  .cinematic-grid {
+    background-size: 48px 48px;
+    opacity: 0.5;
+  }
+
+  .cinematic-glow-primary {
+    background: radial-gradient(
+      ellipse at 85% 20%,
+      var(--glow-primary) 0%,
+      transparent 70%
+    );
+  }
+}
+
+/* Disable ambient movement for reduced-motion users */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-glow-primary,
+  .cinematic-glow-secondary {
+    animation: none;
+    transform: none;
+  }
+}
